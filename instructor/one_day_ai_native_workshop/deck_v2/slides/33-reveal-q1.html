@@ -12,6 +12,14 @@
 .lit { display:inline-block; font-size:20px; font-weight:700; padding:2px 10px; border:1.5px solid var(--shu); color:var(--shu); border-radius:3px; margin-right:8px; }
 .moves3 { display:flex; align-items:baseline; gap:28px; margin-top:44px; font-size:52px; font-weight:900; }
 .moves3 i { font-style:normal; color:var(--ink-2); font-size:44px; }
+/* 長截圖在固定高度的框裡自動往下捲：頂端停 2 秒、捲 12 秒、底端停 2 秒，再回頂端 */
+.scroll { --h:380px; height:var(--h); overflow:hidden; border:1px solid var(--rule); border-radius:6px; background:var(--paper); }
+.scroll img { display:block; width:100%; height:auto; animation:scroll-shot 16s ease-in-out infinite; }
+@keyframes scroll-shot {
+  0%, 12.5%   { transform:translateY(0); }
+  87.5%, 100% { transform:translateY(calc(-100% + var(--h))); }
+}
+@media print { .scroll img { animation:none; } }
 </style>
 </head>
 <!-- notes: 回到早上的 Q1：「天天用 AI，為什麼業界說你不會用？」先和隔壁聊 2 分鐘：哪一輪差最多？為什麼？聊完我講結論：三輪用的是同一個 AI、同一個工具，差別在你會先想、會給脈絡、會借專家的方法。放大多少，看你的深度與判斷。接著我說：「做到這裡，很有成就感吧？這正是最危險的時候。」 -->
@@ -20,9 +28,9 @@
   <main class="frame">
     <h1 class="h small" style="margin-top:56px">同一個 AI，差別在你如何交代</h1>
     <div class="shots" style="margin-top:32px">
-      <div><div class="ph" style="height:250px">【待補截圖：第一輪作品（課前實測擷取）】</div><div class="cap">第一輪　一句話</div></div>
-      <div><div class="ph" style="height:250px">【待補截圖：第二輪作品（課前實測擷取）】</div><div class="cap">第二輪　給需求單</div></div>
-      <div><div class="ph" style="height:250px">【待補截圖：第三輪作品（課前實測擷取）】</div><div class="cap">第三輪　借做法說明書</div></div>
+      <div><div class="scroll"><img src="../assets/fivelayers-round1-oneshot.png" alt="第一輪：只給一句話，AI 自己編出店名和菜單的咖啡店網站"></div><div class="cap">第一輪　一句話</div></div>
+      <div><div class="scroll"><img src="../assets/fivelayers-round2-brief.png" alt="第二輪：照需求單做出的巷口烘豆所網站"></div><div class="cap">第二輪　給需求單</div></div>
+      <div><div class="scroll"><img src="../assets/fivelayers-round3-skill.png" alt="第三輪：裝上設計做法說明書後的巷口烘豆所網站"></div><div class="cap">第三輪　借做法說明書</div></div>
     </div>
     <div class="moves3"><span>會先想</span><i>＋</i><span>會交代背景</span><i>＋</i><span>會借專家的方法</span></div>
   </main>
