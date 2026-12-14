@@ -9,8 +9,17 @@
 <link rel="stylesheet" href="../shared/tokens.css">
 <style>
 
-.photo.full { padding-bottom: 240px; justify-items: end; }
-.photo.full figcaption { max-width: 900px; text-align: right; padding-right: 64px; }
+/* 滿版照片：Gemini 改圖（原圖 Unsplash），人物靠右，左側淡進深藍放標題 */
+body { background: #0b1622; }
+.photo.full { padding: 0; background: #0b1622; }
+.photo.full img { position: absolute; top: -40px; right: -295px; height: 1150px; width: auto; max-width: none;
+                  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%); mask-image: linear-gradient(90deg, transparent 0%, #000 22%); }
+.photo.full .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(5,10,18,.75) 0%, rgba(5,10,18,.35) 45%, rgba(5,10,18,0) 65%); }
+/* 深色照片上的字改白色 */
+.band { border-bottom-color: rgba(255,255,255,.6); }
+.band, .band .seg, .band .quest { color: #EEF3F7; }
+.band .map span, .band .layer span { color: #EEF3F7; border-color: rgba(255,255,255,.5); }
+.big-q { color: #FFF; }
 .big-q { font-size: 120px; font-weight: 900; line-height: 1.2; margin-top: 120px; }
 .big-src { font-size: 28px; color: var(--ink-2); margin-top: 40px; }
 
@@ -18,7 +27,7 @@
 </head>
 <!-- notes: 我先讓全場安靜 10 秒，不解釋。念完題目，我說：「這是今天的大問題，16:00 我們再回來。」然後請大家想 30 秒，不必說出口，先在心裡給自己一個答案。接著我說：「先看一個殘酷的數字。」（觀點受呂冠緯 2026 臺大演講啟發，口頭可提及） -->
 <body data-density="D1" data-layer="道">
-  <figure class="photo full"><figcaption>【待補照片：<b>一個人立於疾行之物前</b>（進站的列車、長曝光的車流）；人清晰，背景模糊】</figcaption></figure>
+  <figure class="photo full"><img src="../assets/ai-anxiety-stream.jpg" alt="頭髮被吹亂的人站在高速資料流前，外套邊緣散成像素"><div class="shade"></div></figure>
   <header class="band"><div class="seg"><b>A</b>道｜當企業已經不需要新鮮人</div><div class="quest">今天的大問題</div><div class="layer" data-on="道"><span>道</span><span>術</span><span>法</span><span>器</span></div><div class="map"><span class="on">A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span></div></header>
   <main class="frame">
     <p class="big-q">當 AI 跑得比人快，<br>你還剩下什麼？</p>
