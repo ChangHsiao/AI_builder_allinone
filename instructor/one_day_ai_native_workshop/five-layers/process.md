@@ -2,8 +2,8 @@
 
 | 項目 | 內容 |
 |---|---|
-| 適用範圍 | 自己當老闆、跟 AI 一起做一頁式網站時使用（課堂練習、回家作業都適用） |
-| 相關文件 | 空白需求單 [`starter/brief.md`](starter/brief.md)（走完五層就填滿） |
+| 適用範圍 | 講師端理論參考。學生端已改成 6 步流程（[`02-website/guide`](../../../02-website/guide/index.html)），對應關係見 [`method-notes.md`](method-notes.md) |
+| 相關文件 | 五層版的空白需求單和課堂手冊在 git 歷史（2d77daf）；手冊封存在 [`_archive/five-layers/`](../../../02-website/_archive/five-layers/README.md) |
 | 狀態 | 草稿，2026-12-13；整份還沒實際測過 |
 
 這份文件教的是**拆解任務**：把「做一個網站」拆成五層，一層一層想清楚，再交給 AI 動手。網頁只是示範的題目。
@@ -375,7 +375,7 @@ AI 畫一張樣圖 `wireframe.svg`（SVG 是用程式碼畫的圖片，在 VS Co
 
 1. **授權：** 網頁上的照片和文字有授權嗎？用課程提供的照片或自己拍的最安全。
 2. **負責：** 店名、價格、故事，有沒有 AI 編的？有的話換掉，缺的標【待提供】。課堂練習時，地址、付款方式、運費這類缺的資料，可以由你自己想一個虛構的填進去，不要讓 AI 替你編；LINE 連結不要編，維持按鈕指向 `#`，上線後點了不會動是正常的。
-3. **揭露：** 頁面最下方有沒有寫第 2 段的三句頁尾（含「本網站與 AI 協作完成」）？為什麼要寫，見 [`05-next/ai-use-disclosure.md`](../../05-next/ai-use-disclosure.md)（AI 協作揭露說明）。
+3. **揭露：** 頁面最下方有沒有寫第 2 段的三句頁尾（含「本網站與 AI 協作完成」）？為什麼要寫，見 [`05-next/ai-use-disclosure.md`](../../../05-next/ai-use-disclosure.md)（AI 協作揭露說明）。
 
 **請 AI 準備上線用的資料夾**
 
@@ -413,4 +413,4 @@ AI 畫一張樣圖 `wireframe.svg`（SVG 是用程式碼畫的圖片，在 VS Co
 - **同學打開看到登入頁。** 網站被設成只有自己看得到。到 Netlify 的網站設定裡改成公開。
 - **上傳失敗。** 確認有先登入帳號。
 
-上線之後，把這次走過的做法存成 Skill，下次 AI 就能直接照做。怎麼整理，見 [`make-skill.md`](make-skill.md)。
+上線之後，把這次走過的做法存成 Skill，下次 AI 就能直接照做。怎麼整理，見 [`make-skill.md`](../../../02-website/_archive/five-layers/make-skill.md)。
