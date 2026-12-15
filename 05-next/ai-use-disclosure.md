@@ -76,8 +76,8 @@ AI 使用聲明講的是工具。如果作品裡用了別人的影片、圖片�
 以今天的實作二為例，素材是 CC BY-SA 授權，片尾或說明欄要放出處卡：
 
 ```
-Source: "Yoshua Bengio Extra Footage 1: Brainstorm with students", VPRO – The Mind of the Universe,
-Wikimedia Commons, CC BY-SA 3.0 NL. Edited (cut, cropped, Chinese subtitles) by <你的名字>. This Short: CC BY-SA.
+Source: "Yoshua Bengio: Extra footage 2", VPRO – The Mind of the Universe,
+themindoftheuniverse.org, CC BY-SA 3.0 NL. Edited (cut, cropped, Chinese subtitles) by <你的名字>. This Short: CC BY-SA.
 ```
 
 ## 三件不要做的事

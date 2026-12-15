@@ -116,9 +116,10 @@
 
 ### D. 實作二：把國外訪談剪成 Short（120 分，含中間休息 10 分）
 
-**統一素材：Yoshua Bengio 和 MILA 學生的腦力激盪**（VPRO《The Mind of the Universe》，Wikimedia Commons，CC BY-SA）。
+**統一素材：Yoshua Bengio: Extra footage 2**（VPRO《The Mind of the Universe》，themindoftheuniverse.org，CC BY-SA）。
 
-- 圖靈獎得主怎麼帶學生，主題本身就是「學界」。
+- 圖靈獎得主親口解釋 AI 怎麼向大腦學習、機器會不會有意識，都是學生真的好奇的問題。
+- 官網附英文字幕，學生不用自己轉逐字稿。
 - 授權乾淨，學生作品可以合法公開。
 - **TED 不能用**：TED 的授權明文禁止剪成片段。這本身就是一堂業界必修課。
 

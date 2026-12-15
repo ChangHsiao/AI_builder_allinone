@@ -8,15 +8,15 @@
 
 ---
 
-## Part 0　授權檢核
+## Part 0　授權檢核（已填好）
 
-（參考 [license-check.md](license-check.md)）
+若用上課的 Bengio 影片，下面已經填好，看過即可；若用其他素材，改填 [license-check.md](license-check.md) 第 6 節的授權檢核表。
 
-- 素材名稱：＿＿＿＿＿＿＿＿＿＿＿＿
-- 授權：＿＿＿＿＿＿
-- 能不能剪？　□ 能　□ 不能
-- 理由：＿＿＿＿＿＿＿＿＿＿＿＿
-- 出處卡要寫什麼：＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿
+- 素材名稱：Yoshua Bengio: Extra footage 2（VPRO《The Mind of the Universe》）
+- 授權：CC BY-SA 3.0 NL
+- 能不能剪？　■ 能
+- 理由：CC BY-SA 允許改作，成品也要用 CC BY-SA 釋出並附出處
+- 出處卡：`Source: "Yoshua Bengio: Extra footage 2", VPRO – The Mind of the Universe, themindoftheuniverse.org, CC BY-SA 3.0 NL.`
 
 ## Part 1　拆解
 
