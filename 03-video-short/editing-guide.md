@@ -53,9 +53,9 @@ AI 不直接動手剪，而是先寫一張清單：用原片的第幾秒到第�
 
 若想到什麼就在對話裡叫 AI 剪，改了幾次之後，就沒人說得清楚現在的影片是照哪個版本剪的。清單的格式見 `starter/cuts-template.md`（剪輯清單模板），一列一刀：
 
-| 順序 | 開始 | 結束 | 長度（秒） | 原句 | 誰說 |
-|---|---|---|---|---|---|
-| 1 | 16:58.00 | 17:06.50 | 8.5 | Do you think it's ever possible for a computer to love? / If we program them to, yes. | 訪問者／Bengio |
+| 順序 | 開始 | 結束 | 長度（秒） | 原句 | 中文字幕 | 誰說 |
+|---|---|---|---|---|---|---|
+| 1 | 16:58.00 | 17:06.50 | 8.5 | Do you think it's ever possible for a computer to love? / If we program them to, yes. | 電腦有可能會愛嗎？／如果我們這樣設計，會 | 訪問者／Bengio |
 
 ### 5. 先看樣張、先聽接點
 
