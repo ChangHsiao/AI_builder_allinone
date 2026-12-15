@@ -8,7 +8,9 @@
 
 ## 開始前
 
-1. 把這個資料夾裡的 `.claude\` 整個複製到 `C:\shorts`。`.claude\settings.json` 是 Claude Code 的設定檔，讓 Claude 固定用 Sonnet 模型。
+1. 把這個資料夾裡的 `.claude\` 和 `cuts-template.md` 複製到 `C:\shorts`。
+   - `.claude\settings.json`：Claude Code 的設定檔，讓 Claude 固定用 Sonnet 模型。
+   - `cuts-template.md`：剪輯清單的模板。若讓 AI 每次照同一個格式寫清單，你就看得懂每一刀剪在哪，也能自己改秒數。
 2. 確認 `C:\shorts` **不在桌面、不在 OneDrive、路徑裡沒有中文**。若路徑有中文或在 OneDrive 裡，ffmpeg（處理影片的免費工具）就容易找不到檔案。
 3. 硬碟至少留 5GB。
 
@@ -36,6 +38,7 @@
 C:\shorts\
 ├── .claude\
 │   └── settings.json
+├── cuts-template.md
 ├── Yoshua_Bengio__ex3.mp4
 └── Yoshua_Bengio__ex3.srt
 ```
@@ -54,6 +57,6 @@ C:\shorts\
 
 ## 檢查一下
 
-- [ ] `C:\shorts\.claude\settings.json` 存在。
+- [ ] `C:\shorts\.claude\settings.json` 和 `C:\shorts\cuts-template.md` 存在。
 - [ ] 下載完後，用電腦內建播放器打開影片，可以播放、有聲音。
 - [ ] 用記事本打開字幕檔，看得到英文和時間碼。
