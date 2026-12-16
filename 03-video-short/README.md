@@ -177,19 +177,56 @@ Source: "Yoshua Bengio: Extra footage 2", VPRO – The Mind of the Universe, the
 
 把你請 AI 改了什麼，記在 worksheet。
 
-### 步驟 7：存成 skill（10 分鐘）
+### 步驟 7：存成 skill（15 分鐘）
+
+寫 skill 不是請 AI 把對話抄一遍，而是挑出下次還用得上的經驗。分三步：挑問題、寫成 skill、試用。
+
+#### 7-1 挑問題
+
+```
+列出這次從開始到現在碰到的所有問題，編號，每個寫：發生什麼事、怎麼解決的、是我提醒的還是你自己發現的。
+```
+
+逐條問自己兩件事，兩個都是「是」才寫進 skill：
+
+- 換一支影片還會發生嗎？
+- AI 自己發現不了嗎？
+
+例如「直接跳到剪點，畫面會不見」要寫：換影片還會發生，AI 也不會自己發現。「AI 寫錯字幕檔的欄位，跑一次就自己修好」就不用寫。
+
+#### 7-2 寫成 skill
 
 ```
 把剛剛的流程整理成 .claude/skills/interview-to-short/SKILL.md。
-寫進去：每一步做什麼、用過的 ffmpeg 指令、這次碰到而且換一支影片也會再發生的問題。
-一定要寫：開始挑稿前，先問我為什麼選這段、想讓觀眾記得什麼。
-只寫 AI 自己發現不了的問題；AI 自己寫錯指令又修好的，不用寫。
-只是這次個人喜好的選擇不用寫。我沒說過的地方標【待補】，不要自己編。
+內容要回答這五個問題：什麼時候用／要先給什麼／怎麼做／怎樣算好、什麼不能做／交出什麼。
+「怎麼做」照今天的流程寫：工具與素材 → AI 內容整理 → 挑段落 → 寫稿 → 剪輯 → 驗收。
+寫進去：
+- 每一步誰做什麼：哪些是你做的、哪些要等我看過或決定
+- 用過的 ffmpeg 指令
+- 剛剛列的第 <編號> 個問題，每個寫上為什麼會發生
+- 開始挑稿前，先問我為什麼選這段、想讓觀眾記得什麼
+不用寫：這次個人喜好的選擇、這次的秒數（指令裡改用 <起點> 這類佔位符）。
+你不確定的地方，寫之前先列出來問我；我說「照這次的做法」，就照這次寫。不要自己編。
 ```
 
-寫進 skill 的，是換一支影片也會再發生、而且 AI 自己發現不了的問題，例如直式字幕一行超過約 10 個字就會被切斷。若只是這次的個人喜好，例如字幕顏色，就不用寫。
+每個問題寫上原因，下次換一支影片、情況不太一樣時，AI 才知道怎麼調整。
 
-寫完再打開 [example-skill/interview-to-short/SKILL.md](example-skill/interview-to-short/SKILL.md) 比一比，看看你漏了什麼、你多了什麼。
+寫完打開 [example-skill/interview-to-short/SKILL.md](example-skill/interview-to-short/SKILL.md) 比一比，看看你漏了什麼、多了什麼。
+
+#### 7-3 試用
+
+在 Claude Code 開一個新對話，不要提 skill 的名字：
+
+```
+我要把這支訪談的另一段剪成短片，從 <分:秒> 開始。
+```
+
+看 AI 的前一兩則回覆：
+
+- 有沒有自己用到 `interview-to-short`？
+- 有沒有先問你為什麼選這段？
+
+若沒有，回到原本的對話，跟 Claude 說哪裡沒做到，請它改 SKILL.md，再開新對話試一次。試用不用剪完，看到前一兩則就可以關掉。
 
 ---
 
@@ -201,7 +238,7 @@ Source: "Yoshua Bengio: Extra footage 2", VPRO – The Mind of the Universe, the
 - [ ] 每一句都是 Bengio 的原話，沒有被剪成別的意思；接點沒有切到字。
 - [ ] 最後有出處（作品名稱、VPRO、themindoftheuniverse.org、CC BY-SA、改了什麼）。
 - [ ] `C:\shorts\cuts.md` 照模板格式寫好。
-- [ ] `C:\shorts\.claude\skills\interview-to-short\SKILL.md` 存在，沒有確定的地方標了【待補】。
+- [ ] `C:\shorts\.claude\skills\interview-to-short\SKILL.md` 存在；開新對話試用時，AI 會自己用它，也會先問你為什麼選這段。
 - [ ] worksheet 填好。
 
 ## 卡住了怎麼辦
