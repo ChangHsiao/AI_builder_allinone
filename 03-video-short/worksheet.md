@@ -1,4 +1,4 @@
-# 學習單：用 AI 剪一支 60 秒 Short
+# 學習單：用 AI 剪一支 1～2 分鐘的 Short
 
 > 對應課程：第 D 段｜需要時間：跟著實作一起填｜難度：★☆☆
 
@@ -16,7 +16,7 @@
 - 授權：CC BY-SA 3.0 NL
 - 能不能剪？　■ 能
 - 理由：CC BY-SA 允許改作，成品也要用 CC BY-SA 釋出並附出處
-- 出處卡：`Source: "Yoshua Bengio: Extra footage 2", VPRO – The Mind of the Universe, themindoftheuniverse.org, CC BY-SA 3.0 NL.`
+- 出處卡：`Source: "Yoshua Bengio: Extra footage 2", VPRO – The Mind of the Universe, themindoftheuniverse.org, CC BY-SA 3.0 NL. Edited (cut, cropped, Chinese subtitles) by <你的名字>. This Short: CC BY-SA.`
 
 ## Part 1　我挑哪段、為什麼
 
