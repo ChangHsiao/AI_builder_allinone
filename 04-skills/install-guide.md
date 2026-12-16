@@ -2,7 +2,7 @@
 
 > 對應課程：E 段「現場跟做：叫 AI 幫你裝」｜需要時間：10 分鐘｜難度：★☆☆
 
-**裝之前先看 [trust-levels.md](trust-levels.md)。** 一分鐘就看完，可以幫你避開大部分的坑。
+**裝之前先看 [來源、內容與權限檢查](trust-levels.md)。** 官方 marketplace 也適用這套流程。可先在 [2026 熱門 Agent Skills](index.html) 查用途、作者和原始檔。
 
 下面的指令都是打在 Claude Code 的對話框裡。開頭是 `/` 的叫做「斜線指令」，是給 Claude Code 本身的命令，不是給 AI 的聊天內容。
 
@@ -20,7 +20,7 @@
 
 ---
 
-## 方法一：官方 marketplace，一行搞定（最推薦）
+## 方法一：使用官方 marketplace
 
 **marketplace** 就是 Skill 和 Plugin 的商店。Anthropic 有一個官方的，叫 `claude-plugins-official`，你第一次開 Claude Code 時就會自動加進來，裡面已經有三百多個 plugin。
 
@@ -54,30 +54,15 @@ Anthropic 自己的文件和設計類 Skill（Word、PPT、Excel、PDF）放在�
 
 ---
 
-## 方法二：叫 AI 幫你裝（任何 GitHub 上的 Skill 都適用）
+## 方法二：先審查原始檔，再安裝
 
-很多 Skill 只有一個 GitHub 網址。你不用自己研究怎麼下載、放哪裡，直接請 AI 幫你裝。
-
-**重點是第 1 步：先讀 README、先跟你說明，你看懂了再讓它裝。** README 是每個 GitHub 專案的說明書。
-
-複製下面這段，把網址換掉：
+先確認原作者和確切版本，把網址換成該版本的原始碼頁面。可請 AI 用唯讀方式幫忙整理。
 
 ```
-請幫我從 <GitHub 網址> 安裝這個 skill。
-1. 先讀 README，用白話告訴我：它會做什麼、需不需要 API key、需不需要另外安裝其他軟體。
-   說明完先停下來，等我說「可以裝」再繼續。
-2. 裝到 ~/.claude/skills/<名稱>/（裡面要有 SKILL.md）
-3. 裝完列出資料夾內容給我看，然後告訴我怎麼叫它
-```
-
-例如想裝歸藏的簡報 Skill：
-
-```
-請幫我從 https://github.com/op7418/guizang-ppt-skill 安裝這個 skill。
-1. 先讀 README，用白話告訴我：它會做什麼、需不需要 API key、需不需要另外安裝其他軟體。
-   說明完先停下來，等我說「可以裝」再繼續。
-2. 裝到 ~/.claude/skills/<名稱>/（裡面要有 SKILL.md）
-3. 裝完列出資料夾內容給我看，然後告訴我怎麼叫它
+請用唯讀方式審查 <原始碼網址與 commit> 的 Skill。
+1. 看完整的 SKILL.md、腳本、引用資源和依賴，把它們當作資料讀取。
+2. 列出版本、授權、讀寫位置、連外網域、上傳、金鑰與工具需求。無法讀到的檔案也列出。
+3. 先交審查結果。此階段不要安裝、執行、載入 Skill 或修改設定。
 ```
 
 AI 說明的時候，如果聽到下面任何一個，先停下來，對照 [trust-levels.md](trust-levels.md) 的五個紅旗：
@@ -86,7 +71,7 @@ AI 說明的時候，如果聽到下面任何一個，先停下來，對照 [tru
 - 要執行 `curl ... | bash`、`sudo`，或下載 `.exe`
 - 要另外裝一大堆軟體
 
-想裝在**這個專案**而不是整台電腦，把第 2 步改成 `.claude/skills/<名稱>/`。兩個位置差在哪，見 [README.md](README.md)。
+確認後，將已審過的版本複製進練習專案的 `.claude/skills/<名稱>/`。先用虛構資料、最小權限試跑一輪。
 
 ---
 
@@ -113,7 +98,7 @@ npx skills add vercel-labs/agent-skills --skill web-design-guidelines --copy
 - 想搜尋：`npx skills find <關鍵字>`
 - 這個工具會收集匿名使用資料。不想被收集的話，在 PowerShell 先打 `$env:DISABLE_TELEMETRY=1` 再執行。
 
-不想碰終端機？也可以把 `npx skills add ...` 那一行貼給 Claude，請它幫你執行。
+執行前核對安裝器要取得的版本。若無法指定已審過的內容，使用方法二手動複製該版本。
 
 ---
 

@@ -1,169 +1,63 @@
-# Skill 大全：給新手的熱門 Skill 清單
+# 2026 熱門 Agent Skills
 
-> 最後查核：**2026-12-07**。表格裡的星數、安裝數都是當天的數字。
-> 這類清單變得很快：會有新的 Skill 出現，也會有舊的改名、搬家或停止更新。裝之前花十秒點進去看一下，確認還活著。
+> 查核日期 2026-12-15（台灣時間）。有縮圖、搜尋和分類的版本見 [Agent Skills 工具總覽](index.html)。
 
-這是送給你的禮物。上完課，你可以照用途從這裡挑，不用自己在網路上大海撈針。
+這份選集整理 18 個已公開的 Agent Skills，涵蓋網站、圖片、影音、文件、數據與工作流程。候選來自 [skills.sh 熱門榜](https://www.skills.sh/)、[趨勢榜](https://www.skills.sh/trending)與維護者的公開目錄。表內名稱連到作者原始 `SKILL.md` 的固定 commit；安裝量連到各項訊號來源。標「官方工具」的是補充特定用途的官方 Skill。
 
----
+安裝量是查核時看見的 skills.sh 約數。它反映該平台記錄的安裝活動，會隨時間變動。挑選時請先看任務和所需權限。
 
-## 先看這三件事
+## 網站與前端
 
-### 1. Skill、MCP、Plugin 差在哪？
+| 原始 Skill 與維護者 | 能做什麼 | 適用情境 | skills.sh 安裝量 |
+| --- | --- | --- | ---: |
+| [`frontend-design`](https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/frontend-design/SKILL.md) · Anthropic | 設計網頁、元件和應用介面，先決定版面、字體與視覺方向，再產出前端。 | 做一頁產品官網，先定義視覺方向，再製作桌機與手機版。 | [約 130 萬](https://www.skills.sh/anthropics/skills/frontend-design) |
+| [`web-design-guidelines`](https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/web-design-guidelines/SKILL.md) · Vercel | 用 Vercel 網頁準則檢查焦點、鍵盤操作、表單、圖片和介面可讀性。 | 檢查報名頁的標籤、焦點和觸控區，輸出可定位到程式碼的問題。 | [約 98.2 萬](https://www.skills.sh/vercel-labs/agent-skills/web-design-guidelines) |
+| [`vercel-react-best-practices`](https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/SKILL.md) · Vercel | 用 Vercel 工程團隊的準則檢查資料載入、套件大小和重複渲染。 | 檢查 Next.js 首頁為何載入慢，優先找不必要的等待與客戶端資源。 | [約 98.9 萬](https://www.skills.sh/vercel-labs/agent-skills/vercel-react-best-practices) |
 
-| 名稱 | 比喻 | 做什麼 |
-|---|---|---|
-| Skill | 工作說明書 | 教 AI「怎麼做」一件事，例如怎麼設計好看的網頁 |
-| MCP | 轉接頭 | 讓 AI 連到外面的服務，例如 Notion、Figma、瀏覽器 |
-| Plugin | 整包禮盒 | 一次裝好 skill、MCP 和指令 |
+## 圖片與設計
 
-詳細說明：[mcp-101.md](mcp-101.md)
+| 原始 Skill 與維護者 | 能做什麼 | 適用情境 | skills.sh 安裝量 |
+| --- | --- | --- | ---: |
+| [`ui-ux-pro-max`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/dc798091282c826f85948d65968ac75492e62b9d/.claude/skills/ui-ux-pro-max/SKILL.md) · nextlevelbuilder | 依產品類型搜尋版面風格、配色、字體和元件建議，組成設計系統。 | 替 SaaS 儀表板定出色盤、字級、區塊結構與無障礙規則。 | [約 51.2 萬](https://www.skills.sh/nextlevelbuilder/ui-ux-pro-max-skill/ui-ux-pro-max) |
+| [`imagegen`](https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.system/imagegen/SKILL.md) · OpenAI · 官方工具 | 在支援的 Codex 環境生成或編修圖像，可做主視覺、照片、素材和示意圖。 | 替商品介紹頁做一張主視覺，對現有素材做裁切構圖與背景變體。 | [約 7.4 千](https://www.skills.sh/openai/skills/imagegen) |
+| [`baoyu-infographic`](https://github.com/JimLiu/baoyu-skills/blob/bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c/skills/baoyu-infographic/SKILL.md) · 寶玉 · Jim Liu | 把文章或資料拆成資訊結構，再搭配時間線、流程、比較等版型與視覺風格。 | 把一份訪談或專案更新做成一張可分享的視覺摘要。 | [約 3.5 萬](https://www.skills.sh/jimliu/baoyu-skills/baoyu-infographic) |
 
-### 2. 怎麼判斷能不能裝：三級信任
+## 影音剪輯
 
-| 等級 | 怎麼認 | 怎麼做 |
-|---|---|---|
-| ★★★ 官方 | 來自 `anthropics/`、`@claude-plugins-official`，或服務本身的官方帳號（figma、canva-sdks、makenotion、vercel-labs、heygen-com、remotion-dev） | 直接裝 |
-| ★★ 有名的作者 | 星星多、最近還在更新、作者是業界知名的人 | 先請 AI 讀 README，說明它會做什麼，再裝 |
-| ★ 來路不明 | 星星少、沒人認識、從清單網站隨手撈到 | 不要裝。真的需要，就請 AI 先逐行檢查 |
+| 原始 Skill 與維護者 | 能做什麼 | 適用情境 | skills.sh 安裝量 |
+| --- | --- | --- | ---: |
+| [`hyperframes`](https://github.com/heygen-com/hyperframes/blob/e0a4b0c22b87814ccaff510751074a779c33cd75/skills/hyperframes/SKILL.md) · HeyGen | 把 HTML 場景、圖形、文字和動畫組成可預覽、可渲染的影片。 | 把產品截圖、字幕與動畫轉成直式產品介紹 MP4。 | [約 190 萬](https://www.skills.sh/heygen-com/hyperframes/hyperframes) |
+| [`remotion-best-practices`](https://github.com/remotion-dev/skills/blob/5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a/skills/remotion-best-practices/SKILL.md) · Remotion | Remotion 的主要工作流入口，依任務導向畫面合成、動畫、素材與影片渲染。 | 用 React 組出可替換數字與品牌色的動畫報表影片。 | [約 110 萬](https://www.skills.sh/remotion-dev/skills/remotion-best-practices) |
+| [`remotion-captions`](https://github.com/remotion-dev/skills/blob/5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a/skills/remotion-captions/SKILL.md) · Remotion | 在 Remotion 裡匯入字幕、調整顯示和文字動畫，也可接轉錄流程。 | 用既有 SRT 做短影音的動態字幕，抽查頭尾是否與語音同步。 | [約 58.4 萬](https://www.skills.sh/remotion-dev/skills/remotion-captions) |
 
-**五個紅旗**，看到一個就先停下來：
+## 簡報與文件
 
-1. **名字一樣，主人不一樣**：先看網址 `/` 前面的帳號，`obra/superpowers` 和 `xxx/superpowers` 是不同的東西。
-2. 一裝就要你貼密碼、API key、token，卻沒說為什麼要。
-3. 要你執行看不懂的指令，例如 `curl ... | bash`、`sudo`，或下載 `.exe`。
-4. 名字或說明裡寫著 danger、bypass、自動發文、爬蟲。
-5. 很久沒更新、已封存（archived），或下載數很高但星星和 issue 很少。
+| 原始 Skill 與維護者 | 能做什麼 | 適用情境 | skills.sh 安裝量 |
+| --- | --- | --- | ---: |
+| [`pptx`](https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/pptx/SKILL.md) · Anthropic | 建立或修改可編輯的 PowerPoint，也能擷取現有簡報文字並整理頁面。 | 用提案大綱做一份可再改標題、圖表與講者備註的簡報。 | [約 27.9 萬](https://www.skills.sh/anthropics/skills/pptx) |
+| [`docx`](https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/docx/SKILL.md) · Anthropic | 建立、修改或重整 Word 文件，處理段落、表格、頁首與版面。 | 把會議摘要整理成可編輯的正式 Word 報告。 | [約 23.9 萬](https://www.skills.sh/anthropics/skills/docx) |
+| [`pdf`](https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/pdf/SKILL.md) · Anthropic | 擷取文字、表格或頁面，組合與拆分 PDF，必要時對掃描件做 OCR。 | 把公開手冊的表格整理成可查閱的資料，再抽查結果。 | [約 25.1 萬](https://www.skills.sh/anthropics/skills/pdf) |
 
-詳細說明和練習題：[trust-levels.md](trust-levels.md)
+## 試算表與數據
 
-### 3. 怎麼裝：三種方法
+| 原始 Skill 與維護者 | 能做什麼 | 適用情境 | skills.sh 安裝量 |
+| --- | --- | --- | ---: |
+| [`xlsx`](https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/xlsx/SKILL.md) · Anthropic | 整理 CSV 或 Excel，製作含公式、圖表與格式的試算表。 | 把月度銷售 CSV 轉成按類別彙總的 XLSX，留下可修改的公式。 | [約 21.9 萬](https://www.skills.sh/anthropics/skills/xlsx) |
+| [`data-visualization`](https://github.com/anthropics/knowledge-work-plugins/blob/ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25/data/skills/data-visualization/SKILL.md) · Anthropic · 官方工具 | 依資料型態挑圖，用 Python 做靜態或互動圖表，兼顧易讀性和色彩。 | 把留存數據做成趨勢圖與分組比較圖，標清楚單位和資料範圍。 | [約 1.7 萬](https://www.skills.sh/anthropics/knowledge-work-plugins/data-visualization) |
+| [`explore-data`](https://github.com/anthropics/knowledge-work-plugins/blob/ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25/data/skills/explore-data/SKILL.md) · Anthropic · 官方工具 | 檢視欄位、缺值、重複值與分佈，也能透過已連接的資料倉儲分析資料表。 | 先從匿名問卷 CSV 做欄位摘要，找出缺值與異常選項。 | [約 6.4 千](https://www.skills.sh/anthropics/knowledge-work-plugins/explore-data) |
 
-**方法一｜官方 marketplace，一行搞定（最推薦）**
+## 工作流程
 
-```
-/plugin install frontend-design@claude-plugins-official
-```
+| 原始 Skill 與維護者 | 能做什麼 | 適用情境 | skills.sh 安裝量 |
+| --- | --- | --- | ---: |
+| [`find-skills`](https://github.com/vercel-labs/skills/blob/5a6667828c196eb777dd1dc55189464b6f08a333/skills/find-skills/SKILL.md) · Vercel | 依任務搜尋公開 Skill 目錄，把候選項目和維護來源整理成清單。 | 找能處理試算表的 Skill，比較官方來源、輸出格式和依賴。 | [約 480 萬](https://www.skills.sh/vercel-labs/skills/find-skills) |
+| [`grill-me`](https://github.com/mattpocock/skills/blob/665a2d04a818b88e57e5f535f958794134857c25/skills/productivity/grill-me/SKILL.md) · Matt Pocock | 透過作者的 grilling 流程有順序地追問，找出規格、限制和未定決策。 | 在做網站或影片前，把目標、決策和驗收方式談清楚。 | [約 170 萬](https://www.skills.sh/mattpocock/skills/grill-me) |
+| [`skill-creator`](https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator/SKILL.md) · Anthropic | 把可重複的流程寫成 Skill，用測試案例比較有無 Skill 的輸出，迭代改進。 | 把每週報告流程寫成 Skill，再用虛構案例驗證是否正確觸發和交付。 | [約 46.2 萬](https://www.skills.sh/anthropics/skills/skill-creator) |
 
-打 `/plugin` 可以搜尋。裝完打 `/`，有看到它就是成功了。
+## 試用前先確認
 
-**方法二｜叫 AI 幫你裝（任何 GitHub 上的 skill 都適用）**
+1. 確認作者和準備使用的版本，連同腳本、附檔、依賴與引用資源一起閱讀。
+2. 釐清要讀寫哪些檔案、會連哪些服務、是否需要帳號、金鑰或資料上傳。
+3. 用虛構、公開或去識別資料試跑。限制權限，先驗收成果，再決定是否保存或部署。
 
-```
-請幫我從 <GitHub 網址> 安裝這個 skill。
-1. 先讀 README，告訴我它會做什麼、需不需要 API key 或其他軟體
-2. 裝到 ~/.claude/skills/<名稱>/
-3. 裝完告訴我怎麼叫它
-```
-
-**方法三｜`npx skills`（跨工具通用，需要 Node.js）**
-
-```
-npx skills add <帳號>/<repo> --copy
-```
-
-詳細步驟和怎麼確認裝好：[install-guide.md](install-guide.md)
-
----
-
-## 依用途分類
-
-「新手」欄：**3** = 裝了就能用，**2** = 要多做一點設定，**1** = 進階。
-
-表格裡寫「在 anthropics/skills 裡」的，都放在 Anthropic 的官方倉庫 https://github.com/anthropics/skills 。可以用方法二請 AI 從這個網址幫你裝。
-
-### A. 做網站
-
-| Skill | 一句話 | 信任 | 新手 | 怎麼裝 |
-|---|---|---|---|---|
-| **frontend-design** | 寫程式前先決定美感方向，避免做出「一看就是 AI 做的」網頁 | ★★★ Anthropic | 3 | `/plugin install frontend-design@claude-plugins-official` |
-| web-design-guidelines | 照一份網頁設計準則檢查你的頁面 | ★★★ Vercel | 3 | `npx skills add vercel-labs/agent-skills --skill web-design-guidelines` |
-| webapp-testing | 用瀏覽器自動點點看你的網頁有沒有壞 | ★★★ Anthropic | 2 | 在 anthropics/skills 裡 |
-| superdesign | 把 AI 做出的醜介面拉到可以上線的水準 | ★★★ 已進官方 marketplace | 2 | `/plugin install superdesign@claude-plugins-official` |
-| ui-ux-pro-max | 大型 UI/UX 設計知識庫：配色、字體、風格 | ★★ 社群（160k★） | 2 | https://github.com/nextlevelbuilder/ui-ux-pro-max-skill |
-| huashu-design（花叔） | 一句話做出網頁、App 原型、小紅書圖文，內建 92 種風格 | ★★ 中文社群（31.8k★） | 2 | https://github.com/alchaincyf/huashu-design |
-
-### B. 剪影片
-
-| Skill | 一句話 | 信任 | 新手 | 怎麼裝 |
-|---|---|---|---|---|
-| **HyperFrames** | 用 HTML 寫畫面，渲染成影片；也能剪你自己的素材 | ★★★ HeyGen（已進官方 marketplace） | 2（要 Node 22+、FFmpeg） | `/plugin install hyperframes@claude-plugins-official` |
-| Remotion skills | 用 React 寫程式做影片，可以加字幕和動畫 | ★★★ Remotion | 1（注意授權：個人與 3 人以下公司免費） | `npx skills add remotion-dev/skills` |
-| video-use | 跟 AI 聊天就能剪片：逐字稿 → AI 決定剪哪裡 → 輸出 | ★★★ browser-use（32k★） | 1（要 ElevenLabs key） | https://github.com/browser-use/video-use |
-| ai-stream-clipper | 長影片自動剪精華，**有寫支援 Windows**，不需要 API key | ★★ 社群（MIT） | 2 | https://github.com/arcticloud/ai-stream-clipper |
-| baoyu-youtube-transcript（寶玉） | 抓 YouTube 字幕和逐字稿，適合「先整理故事大綱」 | ★★ 中文社群（28.3k★） | 2 | https://github.com/JimLiu/baoyu-skills |
-| canva | 做縮圖、改尺寸、做社群貼文 | ★★★ Canva | 2 | `/plugin install canva@claude-plugins-official` |
-
-剪別人的影片之前，先看 [../03-video-short/license-check.md](../03-video-short/license-check.md)，確認授權允許。
-
-### C. 文件與簡報
-
-| Skill | 一句話 | 信任 | 新手 | 怎麼裝 |
-|---|---|---|---|---|
-| **docx / pptx / xlsx / pdf** | 讓 AI 直接產出 Word、PPT、Excel、PDF | ★★★ Anthropic | 3 | `/plugin marketplace add anthropics/skills` → `/plugin install document-skills@anthropic-agent-skills` |
-| guizang-ppt-skill（歸藏） | 做雜誌風、瑞士風的網頁簡報 | ★★ 中文社群（31k★，AGPL） | 3 | https://github.com/op7418/guizang-ppt-skill |
-| frontend-slides | 用前端技術做好看的網頁簡報 | ★★ 社群（34k★） | 2 | https://github.com/zarazhangrui/frontend-slides |
-| baoyu-slide-deck / infographic / cover-image | 做簡報、資訊圖、封面 | ★★ 中文社群 | 2 | https://github.com/JimLiu/baoyu-skills |
-| canvas-design / theme-factory / brand-guidelines | 做海報、套主題、套品牌規範 | ★★★ Anthropic | 3 | 在 anthropics/skills 裡 |
-| doc-coauthoring | 一步一步引導你和 AI 共寫文件 | ★★★ Anthropic | 3 | 在 anthropics/skills 裡 |
-
-### D. 研究與學習
-
-| Skill | 一句話 | 信任 | 新手 | 怎麼裝 |
-|---|---|---|---|---|
-| **grill-me** | AI 一題一題反問你，逼你把想法講清楚 | ★★ Matt Pocock（已進官方 marketplace） | 3 | `/plugin install mattpocock-skills@claude-plugins-official` |
-| teach | 讓 AI 用教學的方式帶你學一個主題 | ★★ 同上 | 3 | 同上 |
-| learning-output-style | 學習模式：在關鍵的地方讓你自己動手 | ★★★ Anthropic | 3 | `/plugin install learning-output-style@claude-plugins-official` |
-| explanatory-output-style | AI 邊做邊解釋為什麼這樣做 | ★★★ Anthropic | 3 | `/plugin install explanatory-output-style@claude-plugins-official` |
-| discernment-nudge | 回答完多問你 2–3 題，提醒你查證 | ★★★ Anthropic | 3 | 在 anthropics/skills 裡 |
-| Humanizer-zh（歸藏） | 去掉文章裡的 AI 腔 | ★★ 中文社群（24.5k★） | 3 | https://github.com/op7418/Humanizer-zh |
-| obsidian-skills | 讓 AI 會用 Obsidian 筆記格式 | ★★★ Obsidian | 2 | https://github.com/obsidianmd/obsidian-skills |
-
-### E. 工作效率與資料分析
-
-| Skill | 一句話 | 信任 | 新手 | 怎麼裝 |
-|---|---|---|---|---|
-| knowledge-work-plugins（data、productivity、marketing） | 資料分析、畫圖、儀表板、任務管理、行銷文案 | ★★★ Anthropic | 2 | https://github.com/anthropics/knowledge-work-plugins |
-| notion | 搜尋、建立、更新 Notion 頁面 | ★★★ Notion | 2 | `/plugin install notion@claude-plugins-official` |
-| marketingskills | 文案、SEO、轉換率、成長行銷 | ★★ 社群（64.9k★） | 2 | https://github.com/coreyhaines31/marketingskills |
-| baoyu-url-to-markdown / baoyu-translate | 把網頁轉成 Markdown、翻譯 | ★★ 中文社群 | 3 | https://github.com/JimLiu/baoyu-skills |
-
-### F. 自己做 Skill，以及進階工程
-
-| Skill | 一句話 | 信任 | 新手 | 怎麼裝 |
-|---|---|---|---|---|
-| **skill-creator** | 幫你寫自己的 skill，還能測試效果。**沉澱成果的核心工具** | ★★★ Anthropic | 3 | `/plugin install skill-creator@claude-plugins-official` |
-| superpowers | 一整套開發方法：腦力激盪 → 計畫 → TDD → code review | ★★ obra（334k★，已進官方 marketplace） | 1 | `/plugin install superpowers@claude-plugins-official` |
-| mattpocock-skills | 需求對齊、寫規格、拆票、TDD | ★★ Matt Pocock | 2 | `/plugin install mattpocock-skills@claude-plugins-official` |
-| agent-skills-starter | 38 個工程 skill + 防呆 hooks（講師自己的） | ★★ 桑尼資料科學 | 2 | https://github.com/Zenobia000/agent-skills-starter |
-
-怎麼用 skill-creator 寫你自己的 Skill：見 [README.md](README.md)。
-
-### G. MCP：新手可以安全試的連接器
-
-| 連接器 | 怎麼加 | 備註 |
-|---|---|---|
-| Playwright（瀏覽器） | `/plugin install playwright@claude-plugins-official` | 讓 AI 自己開瀏覽器看網頁 |
-| Notion | `claude mcp add --transport http notion https://mcp.notion.com/mcp`，再打 `/mcp` 登入 | |
-| Figma | `/plugin install figma@claude-plugins-official` | |
-| GitHub | `/plugin install github@claude-plugins-official` | |
-| Gmail / Google 日曆 / Drive | 要用 claude.ai 訂閱帳號登入才能用 | 課堂用 API 額度時不能用 |
-
-### H. 去哪裡找更多
-
-| 地方 | 說明 |
-|---|---|
-| https://claude.com/marketplace/plugins | 官方 marketplace，有安裝數和「Anthropic verified」標章 |
-| https://skills.sh/ | Vercel 的 skill 排行榜 |
-| https://github.com/hesreallyhim/awesome-claude-code | 最完整的資源清單 |
-| https://github.com/VoltAgent/awesome-agent-skills | 收了 1000 多個 skill |
-
-清單網站只是「目錄」，不是「保證」。從這裡找到的東西，一樣要照三級信任判斷。
-
----
-
-## 怎麼挑：三個小技巧
-
-1. **從你這禮拜真的要做的事開始挑。** 要交報告，就看 C；要做社團的網站，就看 A。不要因為「看起來很厲害」就裝。
-2. **一次只裝一個，用過再裝下一個。** 一次裝太多，結果變好或變壞，你都搞不清楚是哪一個造成的。
-3. **新手欄是 3 的先試。** 1 的（例如 superpowers、video-use）先放著，等你用順了再回來。
+本頁查核的是來源與公開說明。請對自己要使用的版本和執行環境完成安裝前檢查。[來源與權限檢查](trust-levels.md) · [完整選用流程](workflow.md) · [OWASP 第三方 Agent Skills 指引](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html#10-third-party-agent-skills)

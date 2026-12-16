@@ -86,4 +86,4 @@ AI_builder_allinone/
 1. 先決定講師教材搬去哪裡（選項 A 或 B）。
 2. 建好骨架和根目錄 README（一頁總結）。
 3. `04-skills/catalog.md` 先完成，它是送給學生的禮物，也最不依賴其他決策（草稿：`skill_catalog_draft.md`）。
-4. `02-website/starter/` 和 `03-video-short/starter/` 素材，要等課前實測後再定稿。
+4. `02-website/starter/`（含 `library/` 骨架與風格素材庫） 和 `03-video-short/starter/` 素材，要等課前實測後再定稿。

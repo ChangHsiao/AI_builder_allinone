@@ -4,6 +4,8 @@
 
 這是一日工作坊（6 小時）的課後寶典。資料夾的順序就是上課的順序，照著走就能自己複習、重做、延伸。
 
+**[2026 熱門 Agent Skills](04-skills/index.html)** 收錄網站、設計、影音、文件、數據與工作流程的公開 Skill。下載專案後，用瀏覽器開啟 `04-skills/index.html` 即可搜尋，或閱讀 [Markdown 清單](04-skills/catalog.md)。
+
 ---
 
 ## 一個方法：四個動作
