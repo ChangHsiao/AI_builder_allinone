@@ -1,5 +1,10 @@
 // Tabler Icons v3.35.0, MIT license. See TABLER-LICENSE.txt.
 const iconShapes = {
+  "code": [["path", {"d": "M7 8l-4 4l4 4"}], ["path", {"d": "M17 8l4 4l-4 4"}], ["path", {"d": "M14 4l-4 16"}]],
+  "photo": [["path", {"d": "M15 8h.01"}], ["path", {"d": "M3 6a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-12z"}], ["path", {"d": "M3 16l5 -5c.928 -.893 2.072 -.893 3 0l5 5"}], ["path", {"d": "M14 14l1 -1c.928 -.893 2.072 -.893 3 0l3 3"}]],
+  "pencil": [["path", {"d": "M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4"}], ["path", {"d": "M13.5 6.5l4 4"}]],
+  "school": [["path", {"d": "M22 9l-10 -4l-10 4l10 4l10 -4v6"}], ["path", {"d": "M6 10.6v5.4a6 3 0 0 0 12 0v-5.4"}]],
+  "device-gamepad": [["path", {"d": "M2 8a2 2 0 0 1 2 -2h16a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-16a2 2 0 0 1 -2 -2z"}], ["path", {"d": "M6 12h4m-2 -2v4"}], ["path", {"d": "M15 11l0 .01"}], ["path", {"d": "M18 13l0 .01"}]],
   "stack-2": [["path", {"d": "M12 4l-8 4l8 4l8 -4l-8 -4"}], ["path", {"d": "M4 12l8 4l8 -4"}], ["path", {"d": "M4 16l8 4l8 -4"}]],
   "arrow-up-right": [["path", {"d": "M17 7l-10 10"}], ["path", {"d": "M8 7l9 0l0 9"}]],
   "arrow-right": [["path", {"d": "M5 12l14 0"}], ["path", {"d": "M13 18l6 -6"}], ["path", {"d": "M13 6l6 6"}]],

@@ -2,7 +2,7 @@
 
 > 對應課程：E 段「現場跟做：叫 AI 幫你裝」｜需要時間：10 分鐘｜難度：★☆☆
 
-**裝之前先看 [來源、內容與權限檢查](trust-levels.md)。** 官方 marketplace 也適用這套流程。可先在 [2026 熱門 Agent Skills](index.html) 查用途、作者和原始檔。
+**裝之前先看 [來源、內容與權限檢查](trust-levels.md)。** 官方 marketplace 也適用這套流程。可先在 [2026 Agent Skills 精選](index.html) 查用途、作者和原始檔。
 
 下面的指令都是打在 Claude Code 的對話框裡。開頭是 `/` 的叫做「斜線指令」，是給 Claude Code 本身的命令，不是給 AI 的聊天內容。
 
