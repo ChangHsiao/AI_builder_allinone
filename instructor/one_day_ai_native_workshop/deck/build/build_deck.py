@@ -316,7 +316,7 @@ add(34, "C", "D3", "reject-3", "退件三段式",
 add(35, "C", "D4", "review", "自己做：驗收",
     h("用手機打開你的網站，找出 3 個問題")
     + steps(["用三段式退件：哪裡 → 看到什麼 → 應該要", "一次只改一件事", "改完再用手機看一次"])
-    + '<p class="crit"><b>完成標準</b>　見寶典 02-website/starter/checklist.md</p>',
+    + '<p class="crit"><b>完成標準</b>　見寶典 02-website/_archive/seven-steps/starter/checklist.md</p>',
     ("自己做", "老師會下去巡", 25))
 add(36, "C", "D4", "deploy", "自己做：放上網路",
     h("把網站放上網路")

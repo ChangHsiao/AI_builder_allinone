@@ -2,7 +2,7 @@
 
 > 需要時間：1–2 小時｜難度：★★☆
 
-課堂上你幫「巷口烘豆所」做了網站，還把做法存成了 `landing-page` skill。
+課堂上你幫「巷口烘豆所」做了網站，還把做法存成了 `website` skill。
 
 這份作業要驗證一件事：**skill 能不能重複用？** 換一個完全不同的題目，用同一套方法，做一個畢業後馬上用得到的東西：你的求職作品集網站。
 
@@ -10,12 +10,12 @@
 
 ## 開始前要有
 
-- [ ] 你在課堂上做好的 `landing-page/SKILL.md`。
-- [ ] 把整個 `landing-page` 資料夾複製到個人 skill 資料夾 `~/.claude/skills/`（`~` 是你的使用者資料夾，例如 `C:\Users\你的名字`）。放在這裡，開任何資料夾都叫得到。
+- [ ] 你在課堂上做好的 `website/SKILL.md`（在課堂資料夾的 `starter/skill/website/` 裡）。
+- [ ] 把整個 `website` 資料夾複製到個人 skill 資料夾 `~/.claude/skills/`（`~` 是你的使用者資料夾，例如 `C:\Users\你的名字`）。放在這裡，開任何資料夾都叫得到。
 - [ ] 一個新的空資料夾，例如 `D:\portfolio`。路徑不要有中文和空白。
 - [ ] Netlify 帳號。
 
-> 課堂贊助的 API 額度，課後會停用。【待講師確認】課後學生要用什麼帳號或額度繼續做這份作業。
+> 課後請用你自己的 Claude 帳號（Pro 以上）繼續做；課堂上用的是同一個帳號，不用另外申請。
 
 ## 先講隱私：這些東西不要放上網
 
@@ -78,7 +78,7 @@
 ### 3. 叫出你的 skill
 
 ```
-用 landing-page skill 幫我做這個作品集網站。
+用 website skill 幫我做這個作品集網站。
 資料在 brief.md、content/copy.md、assets/。
 先提方案，等我確認再寫。
 ```
@@ -108,8 +108,8 @@
 把這些補進 `SKILL.md`：
 
 ```
-我們這次做作品集時，發現 landing-page skill 有這些不足：<列出來>。
-請幫我更新 ~/.claude/skills/landing-page/SKILL.md，維持五個問句的格式，改完給我看改了哪裡。
+我們這次做作品集時，發現 website skill 有這些不足：<列出來>。
+請幫我更新 ~/.claude/skills/website/SKILL.md，維持原本的格式，改完給我看改了哪裡。
 ```
 
 skill 用一次改一次，越用越好用。這就是「沉澱」的意思。
@@ -122,13 +122,13 @@ skill 用一次改一次，越用越好用。這就是「沉澱」的意思。
 - [ ] 網站上**沒有**電話、住址、學號、身分證字號、生日。
 - [ ] 所有經歷和作品都是真的，沒有 AI 編的內容。
 - [ ] 通過課堂的 checklist。
-- [ ] 你的 `landing-page/SKILL.md` 至少多了一條新規則。
+- [ ] 你的 `website/SKILL.md` 至少多了一條新規則。
 
 ## 卡住了怎麼辦
 
 | 狀況 | 怎麼辦 |
 |---|---|
-| AI 好像沒用到你的 skill | 確認 skill 放在 `~/.claude/skills/landing-page/SKILL.md`，檔名大小寫要對。提示詞裡直接寫「用 landing-page skill」。 |
+| AI 好像沒用到你的 skill | 確認 skill 放在 `~/.claude/skills/website/SKILL.md`，檔名大小寫要對。提示詞裡直接寫「用 website skill」。 |
 | 不知道要放什麼作品 | 課堂做的「巷口烘豆所」網站和 1～2 分鐘 Short 就是作品，可以放上去，並寫清楚是課堂練習。 |
 | 不想放自己的照片 | 不放也可以，用文字或插圖就好。 |
 | 擔心某段經歷能不能公開 | 不確定就先不放，問過當時的主管或老師再說。 |

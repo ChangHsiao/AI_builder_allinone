@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<title>P17b｜怎樣才叫會用：來回修正，本身就是一種能力</title>
+<title>P17b｜會用 AI 的樣子：來回多輪的對話，任務做成率 67%，只問一次為 49%</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -11,7 +11,8 @@
 .hw { display:grid; grid-template-columns: 0.9fr 1.1fr; column-gap:80px; margin-top:52px; align-items:start; }
 .hw > div { border-top:6px solid var(--ink); padding-top:24px; }
 .person { display:flex; align-items:center; gap:24px; }
-.pt { width:116px; height:116px; border-radius:50%; object-fit:cover; filter: grayscale(1) contrast(1.08) brightness(1.04); box-shadow: 0 0 0 5px var(--paper), 0 0 0 9px var(--signal); }
+.pt { height:132px; width:auto; transform:rotate(-4deg); filter: drop-shadow(0 6px 10px rgba(0,0,0,.18)); }
+.pt.tilt-r { transform:rotate(3deg); }
 .tag { font-size:24px; font-weight:500; color:var(--ink-2); line-height:1.35; margin:0; }
 .tag b { display:block; font-size:34px; font-weight:900; color:var(--ink); }
 .stair { margin-top:30px; }
@@ -43,10 +44,10 @@ img.lg { height:1.1em; vertical-align:-0.18em; margin-right:.25em; }
 <body data-density="D3" data-layer="術">
   <header class="band"><div class="seg"><b>C</b>術｜放大倍率從哪來</div><div class="quest">Q1　天天用 AI，為什麼業界說你不會用？</div><div class="layer" data-on="術"><span>道</span><span>術</span><span>法</span><span>器</span></div><div class="map"><span>A</span><span>B</span><span class="on">C</span><span>D</span><span>E</span><span>F</span><span>G</span></div></header>
   <main class="frame">
-    <h1 class="h small"><span class="lead-src">Anthropic〈Anthropic Economic Index〉比對 2025 年 11 月一週的 AI 對話，看任務做成了沒有</span>怎樣才叫會用：來回修正，本身就是一種能力</h1>
+    <h1 class="h small"><span class="lead-src">Anthropic〈Anthropic Economic Index〉比對 2025 年 11 月一週的 AI 對話，看任務做成了沒有</span>會用 AI 的樣子<span class="sub">來回多輪的對話，任務做成率 67%，只問一次為 49%</span></h1>
     <div class="hw">
       <div>
-        <div class="person"><img class="pt" src="../assets/portrait-chien-lee-feng.jpg" alt="簡立峰"><p class="tag"><b>簡立峰</b>前 Google 台灣董事總經理</p></div>
+        <div class="person"><img class="pt tilt-r" src="../assets/sticker-chien-lee-feng.png" alt="簡立峰"><p class="tag"><b>簡立峰</b>前 Google 台灣董事總經理</p></div>
         <div class="stair">
           <p class="s1">「一問一答叫抄襲，</p>
           <p class="s2">十問十答叫學習，</p>
