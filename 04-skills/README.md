@@ -6,7 +6,7 @@
 
 答案在這一章。Skill 是你的**工作方法**，不綁在某一個工具上。它已經是跨平台的開放標準（2026-10 捐給 Linux Foundation），換工具也帶得走。
 
-**[2026 熱門 Agent Skills](index.html)** 可依用途查看網路上常用的公開 Skill，並查閱作者、原始檔與工具需求。下載專案後用瀏覽器開啟 `index.html`。
+**[2026 Agent Skills 精選](index.html)** 可依用途查看網路上常用的公開 Skill，並查閱作者、原始檔與工具需求。下載專案後用瀏覽器開啟 `index.html`。
 
 ---
 
@@ -25,7 +25,7 @@
 | [install-guide.md](install-guide.md) | 怎麼裝別人做好的 Skill（三種方法） |
 | [trust-levels.md](trust-levels.md) | 怎麼確認來源、內容和權限，安裝前要看哪些紅旗 |
 | [mcp-101.md](mcp-101.md) | Skill、MCP、Plugin 差在哪 |
-| [catalog.md](catalog.md) | 2026 熱門 Agent Skills 的文字版，含來源與安裝量 |
+| [catalog.md](catalog.md) | 2026 Agent Skills 精選的文字版，含來源、安裝指令與熱度 |
 | [workflow.md](workflow.md) | 選用與收錄流程、研究來源 |
 
 ---
@@ -188,6 +188,6 @@ skill-creator 是 Anthropic 官方做的 Skill，專門幫你寫 Skill，還能�
 ## 課後延伸
 
 1. **用你的 Skill 做求職作品集。** 把 `landing-page` 套到你自己身上，做一頁個人作品集。注意不要放電話、住址、學號。
-2. **把別人的 Skill 變成你的。** 從 [2026 熱門 Agent Skills](index.html) 挑一個，先讀原始檔，再確認完整內容與授權。要跟著課程範例練習，可以從 [課程練習 Skill](student-skills/) 找一份用虛構資料試做。
+2. **把別人的 Skill 變成你的。** 從 [2026 Agent Skills 精選](index.html) 挑一個，先讀原始檔，再確認完整內容與授權。想看純文字也能寫得有深度的範例，讀 [karpathy-guidelines](index.html) 和 [humanizer](index.html)：都沒有腳本，但每條規則都有理由和反例。
 3. **去看官方的範例**：Anthropic 的 frontend-design 是一份寫得很好的 Skill，可以當「好 Skill 長什麼樣」的參考：https://github.com/anthropics/skills
 4. **想知道標準長什麼樣子**：Agent Skills 的開放規格在 https://github.com/agentskills/agentskills

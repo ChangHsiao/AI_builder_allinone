@@ -1,8 +1,10 @@
 const { readFileSync, writeFileSync } = require("node:fs");
 const { join } = require("node:path");
-const { skillCatalog, getSkillLinks } = require("./catalog.js");
+const { skillCatalog, getSkillLinks, getSkillMetric, getSkillCover, getSkillName } = require("./catalog.js");
 
-const { categories, checkedOn, repositories, skills } = skillCatalog;
+const { categories, checkedOn, repositories, tags } = skillCatalog;
+const categoryOrder = new Map(categories.map((category, index) => [category.id, index]));
+const skills = [...skillCatalog.skills].sort((a, b) => categoryOrder.get(a.category) - categoryOrder.get(b.category));
 const categoriesById = new Map(categories.map(category => [category.id, category]));
 const catalogDirectory = join(__dirname, "..");
 
@@ -10,39 +12,45 @@ function escapeHtml(value) {
   return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;");
 }
 
+function renderCover(skill) {
+  const cover = getSkillCover(skill, repositories);
+  const { repo } = repositories[skill.repo];
+  const alt = cover.alt ?? `${repo} 的預覽圖`;
+  return `<img class="card-cover card-cover-${cover.fit}" src="${cover.src}" width="${cover.width}" height="${cover.height}" alt="${escapeHtml(alt)}" loading="lazy">`;
+}
+
 function renderCard(skill) {
   const category = categoriesById.get(skill.category);
-  const owner = repositories[skill.repo].owner;
+  const { owner, repo } = repositories[skill.repo];
   const { source } = getSkillLinks(skill, repositories);
   return `          <article class="skill-card" data-skill-id="${skill.id}" data-category="${skill.category}">
-            <div class="card-top">
-              <img class="card-thumb" src="site/thumbnails/${skill.id}.webp" width="224" height="224" alt="${escapeHtml(skill.imageAlt)}" loading="lazy">
-              <div class="card-heading">
-                <p class="skill-category">${category.label}</p>
-                <h3 class="skill-title">${escapeHtml(skill.title)}</h3>
-                <p class="skill-name">${skill.id}</p>
+            <div class="card-media">${renderCover(skill)}</div>
+            <div class="card-body">
+              <p class="skill-category">${category.label}<span class="card-tag card-tag-${skill.tag}">${tags[skill.tag]}</span></p>
+              <h3 class="skill-title">${escapeHtml(skill.title)}</h3>
+              <p class="skill-repo">${repo}</p>
+              <p class="skill-name">Skill：${escapeHtml(getSkillName(skill))}</p>
+              <p class="skill-description">${escapeHtml(skill.description)}</p>
+              <div class="card-footer">
+                <p class="skill-origin">${escapeHtml(owner)} <span>${getSkillMetric(skill, repositories)}</span></p>
+                <a class="card-open text-link" href="${source}" aria-label="查看 ${repo} 的 ${escapeHtml(getSkillName(skill))} 詳細資訊">查看詳情 <span data-icon="arrow-up-right"></span></a>
               </div>
-            </div>
-            <p class="skill-description">${escapeHtml(skill.description)}</p>
-            <div class="card-footer">
-              <p class="skill-origin">${escapeHtml(owner)} <span>${skill.installs}次安裝</span></p>
-              <a class="card-open text-link" href="${source}" aria-label="查看 ${skill.id} 詳細資訊">查看詳情 <span data-icon="arrow-up-right"></span></a>
             </div>
           </article>`;
 }
 
 function renderTable(category) {
   const rows = skills.filter(skill => skill.category === category.id).map(skill => {
-    const { source, popularity } = getSkillLinks(skill, repositories);
-    const { owner } = repositories[skill.repo];
+    const { source, reference, install } = getSkillLinks(skill, repositories);
+    const { owner, repo, license } = repositories[skill.repo];
     const signal = skill.signal ? ` · ${skill.signal}` : "";
-    return `| [\`${skill.id}\`](${source}) · ${owner}${signal} | ${skill.description} | ${skill.example} | [${skill.installs}](${popularity}) |`;
+    return `| **${tags[skill.tag]}** | [\`${repo}\`](${source})<br>Skill：${getSkillName(skill)}<br>${owner}${signal} · ${license} | ${skill.description} | ${skill.audience} | \`${install}\` | [${getSkillMetric(skill, repositories)}](${reference.url}) |`;
   });
   return [
     `## ${category.label}`,
     "",
-    "| 原始 Skill 與維護者 | 能做什麼 | 適用情境 | skills.sh 安裝量 |",
-    "| --- | --- | --- | ---: |",
+    "| 標籤 | 原作者 repo 與 Skill | 用途 | 適合誰 | 怎麼裝 | 熱度與來源 |",
+    "| --- | --- | --- | --- | --- | ---: |",
     ...rows,
   ].join("\n");
 }
@@ -61,16 +69,20 @@ const replaceSection = (marker, replacement) => {
 };
 const withCards = replaceSection("catalog", "\n" + skills.map(renderCard).join("\n") + "\n          ");
 const withMetadata = replaceSection("catalog-metadata",
-  `${skills.length} 項 · skills.sh 安裝量快照 · <time datetime="${checkedOn}">${checkedOn}</time>`);
+  `${skills.length} 項 · ${categories.length} 個領域 · 查核於 <time datetime="${checkedOn}">${checkedOn}</time>`);
 writeFileSync(indexPath, withMetadata(withCards(index)));
 
-const intro = `# 2026 熱門 Agent Skills
+const intro = `# 2026 Agent Skills 精選
 
 > 查核日期 ${checkedOn}（台灣時間）。有縮圖、搜尋和分類的版本見 [Agent Skills 工具總覽](index.html)。
 
-這份選集整理 ${skills.length} 個已公開的 Agent Skills，涵蓋網站、圖片、影音、文件、數據與工作流程。候選來自 [skills.sh 熱門榜](https://www.skills.sh/)、[趨勢榜](https://www.skills.sh/trending)與維護者的公開目錄。表內名稱連到作者原始 \`SKILL.md\` 的固定 commit；安裝量連到各項訊號來源。標「官方工具」的是補充特定用途的官方 Skill。
+這份選集整理 ${skills.length} 個公開的 Agent Skills，分成 ${categories.length} 個領域。候選來自三處：[skills.sh 熱門榜](https://www.skills.sh/)、[晴晴子頻道](https://youtube.com/@qingqingwang-d4n)介紹的 GitHub Skill、[colaskill 精選](https://colaskill.com/zh/)。只收 repo 存在、找得到 \`SKILL.md\`、用途說得清楚的項目。
 
-安裝量是查核時看見的 skills.sh 約數。它反映該平台記錄的安裝活動，會隨時間變動。挑選時請先看任務和所需權限。`;
+- **標籤**：必裝＝多數人都用得到；實用＝特定工作立刻省時間；特別＝別處少見的玩法。
+- **連結**：名稱連到作者原始 \`SKILL.md\`（或 Skill 資料夾）的固定 commit。熱度欄是 skills.sh 安裝量或 GitHub 星數，連到來源頁或介紹影片。
+- **安裝**：指令用 [Vercel Skills CLI](https://github.com/vercel-labs/skills)（需要 Node.js 22.20+）。只寫 \`owner/repo\` 的是合集，執行後再勾要裝的 Skill。
+
+星數與安裝量只代表熱度。挑選時先看任務和它要的權限。`;
 
 const safety = `## 試用前先確認
 

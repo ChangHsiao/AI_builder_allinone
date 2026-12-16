@@ -9,7 +9,7 @@ const filterTemplate = document.querySelector("#filter-template");
 const detail = document.querySelector("#detail");
 const promptBox = document.querySelector("#detail-prompt");
 const copyStatus = document.querySelector("#copy-status");
-const { categories, repositories, skills } = skillCatalog;
+const { categories, repositories, skills, tags } = skillCatalog;
 const categoryMap = new Map(categories.map(category => [category.id, category]));
 const detailsById = new Map(skills.map(skill => [skill.id, skill]));
 const navLinks = [...document.querySelectorAll(".main-nav a")];
@@ -59,16 +59,44 @@ function renderCatalog() {
     : `${matches} / ${cards.length} 份 Skill`;
 }
 
+function setText(selector, text) {
+  document.querySelector(selector).textContent = text;
+}
+
 function openDetail(skill) {
-  const category = categoryMap.get(skill.category).label;
-  document.querySelector("#detail-category").textContent = skill.signal ? `${category} · ${skill.signal}` : category;
-  for (const field of ["title", "description", "id", "requirements", "review"]) {
-    document.querySelector(`#detail-${field}`).textContent = skill[field];
-  }
-  document.querySelector("#detail-owner").textContent = repositories[skill.repo].owner;
+  const repository = repositories[skill.repo];
   const links = getSkillLinks(skill, repositories);
-  document.querySelector("#detail-source").href = links.source;
-  document.querySelector("#detail-reference").href = links.popularity;
+  const cover = getSkillCover(skill, repositories);
+  const category = categoryMap.get(skill.category).label;
+  setText("#detail-category", [category, tags[skill.tag], skill.signal].filter(Boolean).join(" · "));
+  for (const field of ["title", "description", "audience", "requirements", "review"]) {
+    setText(`#detail-${field}`, skill[field]);
+  }
+  const repoLink = document.querySelector("#detail-repo");
+  repoLink.textContent = repository.repo;
+  repoLink.href = `https://github.com/${repository.repo}`;
+  setText("#detail-id", getSkillName(skill));
+  setText("#detail-owner", repository.owner);
+  setText("#detail-metric", getSkillMetric(skill, repositories));
+  setText("#detail-license", repository.license);
+  setText("#detail-commit", repository.commit.slice(0, 7));
+  setText("#detail-install", links.install);
+
+  const coverImage = document.querySelector("#detail-cover");
+  coverImage.src = cover.src;
+  coverImage.width = cover.width;
+  coverImage.height = cover.height;
+  coverImage.alt = cover.alt ?? `${repository.repo} 的預覽圖`;
+  coverImage.dataset.fit = cover.fit;
+  setText("#detail-cover-credit", cover.label);
+
+  const sourceLink = document.querySelector("#detail-source");
+  sourceLink.href = links.source;
+  sourceLink.firstChild.textContent = links.isCollection ? "瀏覽 Skill 資料夾 " : "閱讀 SKILL.md ";
+  const referenceLink = document.querySelector("#detail-reference");
+  referenceLink.href = links.reference.url;
+  referenceLink.firstChild.textContent = `${links.reference.label} `;
+
   promptBox.value = skill.example;
   copyStatus.textContent = "";
   detail.showModal();
@@ -118,13 +146,13 @@ document.querySelector("#copy-prompt").addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(prompt);
     if (detail.open && promptBox.value === prompt) {
-      copyStatus.textContent = "已複製適用情境。";
+      copyStatus.textContent = "已複製範例指令。";
     }
   } catch {
     if (detail.open && promptBox.value === prompt) {
       promptBox.focus();
       promptBox.select();
-      copyStatus.textContent = "已選取適用情境，可手動複製。";
+      copyStatus.textContent = "已選取範例指令，可手動複製。";
     }
   }
 });
